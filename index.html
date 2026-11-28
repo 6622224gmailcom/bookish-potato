@@ -1,12 +1,4 @@
-<!DOCTYPE html>
-<html lang="ru">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ремонт квартир под ключ</title>
-<meta name="description" content="Ремонт квартир и отделка под ключ. Фиксированная смета, договор, гарантия.">
-<style>
-:root{--ink:#17262E;--chalk:#EEF0EF;--tape:#F5C400;--stone:#C9CFCF;--mute:#56646B;
+<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Ремонт квартир под ключ</title><style>:root{--ink:#17262E;--chalk:#EEF0EF;--tape:#F5C400;--stone:#C9CFCF;--mute:#56646B;
 --display:Bahnschrift,"DIN Alternate","Arial Narrow","Helvetica Neue",Arial,sans-serif;
 --text:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
 *{box-sizing:border-box}
@@ -86,104 +78,67 @@ footer{padding:24px 0;background:var(--ink);color:#C9D3D6;font-size:.95rem}
 .hero .img{aspect-ratio:4/3}
 section{padding:48px 0}}
 @media(max-width:480px){.steps{grid-template-columns:1fr}.price li{grid-template-columns:1fr}}
-</style>
-</head>
-<body>
 
-<header><div class="wrap">
-  <a class="brand" href="#top" id="brand"></a>
-  <a class="tel" id="tel1" href="#"></a>
-</div></header>
-
-<main id="top">
-<div class="hero"><div class="wrap">
-  <div>
-    <h1 id="headline"></h1>
-    <p class="lead" id="lead"></p>
-    <div class="acts">
-      <a class="btn p" href="#calc">Рассчитать стоимость</a>
-      <a class="btn" href="#contact">Вызвать замерщика</a>
-    </div>
-  </div>
-  <div class="img" data-img="hero.jpg" role="img" aria-label="Квартира после ремонта"></div>
-</div></div>
-<div class="ruler" aria-hidden="true"></div>
-
-<section id="services"><div class="wrap">
-  <h2>Что делаем и сколько это стоит</h2>
-  <ul class="price" id="services-list"></ul>
-</div></section>
-
-<section id="calc" style="background:var(--tape)"><div class="wrap">
-  <h2>Прикиньте бюджет за минуту</h2>
-  <div class="calc">
-    <div>
-      <label class="f" for="area">Площадь квартиры: <span id="av"></span> м²</label>
-      <input type="range" id="area" min="20" max="200" step="1" value="50">
-      <div class="pk" id="pk" role="radiogroup" aria-label="Вид ремонта"></div>
-    </div>
-    <div class="res" aria-live="polite">
-      <span id="pkdesc"></span>
-      <strong id="sum"></strong>
-      <small id="calcnote"></small>
-    </div>
-  </div>
-</div></section>
-
-<section id="process" style="background:#fff"><div class="wrap">
-  <h2>Как проходит работа</h2>
-  <ol class="steps">
-    <li><h3>Замер и смета</h3><p>Приезжаем бесплатно, считаем объёмы и называем итоговую цену.</p></li>
-    <li><h3>Договор</h3><p>Фиксируем цену, сроки и этапы оплаты. Материалы закупаем по чекам.</p></li>
-    <li><h3>Ремонт</h3><p>Раз в неделю присылаем фотоотчёт. Вы видите, что сделано и что дальше.</p></li>
-    <li><h3>Сдача</h3><p>Проходим квартиру вместе, подписываем акт, даём гарантию.</p></li>
-  </ol>
-</div></section>
-
-<section id="works"><div class="wrap">
-  <h2>Наши работы</h2>
-  <div class="works" id="works-list"></div>
-</div></section>
-
-<section id="why" style="background:var(--ink);color:#fff"><div class="wrap">
-  <h2>Почему с нами спокойно</h2>
-  <div class="why">
-    <div><h3>Цена в договоре не растёт</h3><p>Если мы ошиблись в смете, разницу платим мы.</p></div>
-    <div><h3>Гарантия 3 года</h3><p>Устраняем недочёты бесплатно. Срок прописан в договоре.</p></div>
-    <div><h3>Работает одна бригада</h3><p>Не передаём объект подрядчикам, за результат отвечает прораб.</p></div>
-    <div><h3>Уборка и вывоз мусора</h3><p>Сдаём квартиру чистой, а не «после ремонта».</p></div>
-  </div>
-</div></section>
-
-<section class="contact" id="contact"><div class="wrap">
-  <div>
-    <h2>Позвоните или оставьте заявку</h2>
-    <ul>
-      <li><a class="big" id="tel2" href="#"></a></li>
-      <li><a id="wa" href="#" target="_blank" rel="noopener">Написать в WhatsApp</a></li>
-      <li><a id="tg" href="#" target="_blank" rel="noopener">Написать в Telegram</a></li>
-      <li id="hours"></li>
-      <li><a id="mail" href="#"></a></li>
-      <li id="addr"></li>
-    </ul>
-  </div>
-  <form id="form">
-    <label for="n">Как к вам обращаться</label>
-    <input type="text" id="n" name="name" required autocomplete="name">
-    <label for="p">Телефон</label>
-    <input type="tel" id="p" name="phone" required autocomplete="tel">
-    <label for="c">Что нужно сделать (необязательно)</label>
-    <textarea id="c" name="note" rows="3"></textarea>
-    <button class="btn p" type="submit">Отправить заявку</button>
-    <p id="msg" role="status"></p>
-  </form>
-</div></section>
-</main>
-
-<footer><div class="wrap" id="foot"></div></footer>
-
-<script>
-/* ============ НАСТРОЙКИ КЛИЕНТА: меняйте только этот блок ============ */
+[hidden]{display:none!important}
+header .wrap{height:auto;min-height:64px;padding-top:8px;padding-bottom:8px;flex-wrap:wrap}
+.nav{display:flex;flex-wrap:wrap;gap:2px}
+.nav a{padding:8px 10px;text-decoration:none;font-weight:600;font-size:.95rem;border-bottom:3px solid transparent}
+.nav a:hover,.nav a[aria-current]{border-bottom-color:var(--tape)}
+.burger{display:none;background:none;border:2px solid #fff;color:#fff;padding:8px 14px;font:700 .95rem var(--text);cursor:pointer;border-radius:2px}
+.pagehead{background:var(--ink);color:#fff;padding:36px 0 44px;border-bottom:3px solid var(--tape)}
+.pagehead h1{font-size:clamp(2rem,4.6vw,3rem)}
+.pagehead p{color:#C9D3D6;max-width:40em;margin:12px 0 0}
+.pagehead :focus-visible{outline-color:var(--tape)}
+.crumbs{font-size:.9rem;color:#C9D3D6;margin-bottom:14px}
+.split{display:grid;grid-template-columns:1.5fr 1fr;gap:44px;align-items:start}
+.proj-img{aspect-ratio:4/3;width:100%;margin-bottom:20px}
+.facts{background:#fff;border:2px solid var(--ink)}
+.facts div{display:flex;justify-content:space-between;gap:16px;padding:14px 18px;border-top:1px solid var(--stone)}
+.facts div:first-child{border-top:0}
+.facts span{color:var(--mute)}
+.facts b{text-align:right}
+.done{padding-left:1.2em;margin:0}.done li{margin:8px 0}
+.works a{display:block;text-decoration:none}
+.works a:hover strong{text-decoration:underline}
+.faq details{border-top:1px solid var(--ink);padding:16px 0}
+.faq details:last-child{border-bottom:1px solid var(--ink)}
+.faq summary{display:flex;justify-content:space-between;gap:16px;cursor:pointer;list-style:none;font:700 1.15rem var(--display)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-size:1.5rem;line-height:1}
+.faq details[open] summary::after{content:"–"}
+.faq p{margin:10px 0 0;color:var(--mute);max-width:44em}
+.cta{background:var(--tape);padding:44px 0}
+.cta .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px}
+.cta .btn{background:var(--ink);color:#fff}
+.cta .btn:hover{background:#fff;color:var(--ink)}
+footer a{color:#fff}
+@media(max-width:900px){.burger{display:block;order:3}.brand{order:1}.tel{order:2;margin-left:auto}.nav{display:none;order:4;width:100%;flex-direction:column}.nav.open{display:flex}.split{grid-template-columns:1fr}}
+</style></head><body><header id="hdr"></header><main><div class="page" id="pg-index" hidden><div class="hero"><div class="wrap"><div><h1 id="headline"></h1><p class="lead" id="lead"></p><div class="acts">
+<a class="btn p" href="kalkulyator.html">Рассчитать стоимость</a><a class="btn" href="kontakty.html">Вызвать замерщика</a></div></div>
+<div class="img" data-img="hero.jpg" role="img" aria-label="Квартира после ремонта"></div></div></div><div class="ruler" aria-hidden="true"></div><section><div class="wrap"><h2>Что делаем</h2><ul class="price" data-services="3"></ul><p style="margin-top:28px"><a class="btn" href="uslugi.html">Все услуги и цены</a></p></div></section><section style="background:#fff"><div class="wrap"><h2>Как проходит работа</h2><ol class="steps">
+<li><h3>Замер и смета</h3><p>Приезжаем бесплатно, считаем объёмы и называем итоговую цену.</p></li>
+<li><h3>Договор</h3><p>Фиксируем цену, сроки и этапы оплаты. Материалы закупаем по чекам.</p></li>
+<li><h3>Ремонт</h3><p>Раз в неделю присылаем фотоотчёт. Вы видите, что сделано и что дальше.</p></li>
+<li><h3>Сдача</h3><p>Проходим квартиру вместе, подписываем акт, даём гарантию.</p></li></ol></div></section><section><div class="wrap"><h2>Наши работы</h2><div class="works" data-works></div><p style="margin-top:28px"><a class="btn" href="portfolio.html">Все проекты</a></p></div></section><section style="background:var(--ink);color:#fff"><div class="wrap"><h2>Почему с нами спокойно</h2><div class="why">
+<div><h3>Цена в договоре не растёт</h3><p>Если мы ошиблись в смете, разницу платим мы.</p></div>
+<div><h3>Гарантия 3 года</h3><p>Устраняем недочёты бесплатно. Срок прописан в договоре.</p></div>
+<div><h3>Работает одна бригада</h3><p>Не передаём объект подрядчикам, за результат отвечает прораб.</p></div>
+<div><h3>Уборка и вывоз мусора</h3><p>Сдаём квартиру чистой, а не «после ремонта».</p></div></div></div></section><div class="cta"><div class="wrap"><h2 style="margin:0">Готовы обсудить ваш ремонт?</h2><a class="btn" href="kontakty.html">Вызвать замерщика</a></div></div></div><div class="page" id="pg-uslugi" hidden><div class="pagehead"><div class="wrap"><div class="crumbs"><a href="index.html">Главная</a> / Услуги и цены</div><h1>Услуги и цены</h1><p>Цены указаны за работу. Точную сумму назовём после бесплатного замера.</p></div></div><section><div class="wrap"><ul class="price" data-services></ul></div></section><div class="cta"><div class="wrap"><h2 style="margin:0">Готовы обсудить ваш ремонт?</h2><a class="btn" href="kontakty.html">Вызвать замерщика</a></div></div></div><div class="page" id="pg-kalkulyator" hidden><div class="pagehead"><div class="wrap"><div class="crumbs"><a href="index.html">Главная</a> / Калькулятор</div><h1>Калькулятор стоимости</h1><p>Выберите площадь и вид ремонта, чтобы получить примерный бюджет.</p></div></div><section style="background:var(--tape)"><div class="wrap"><div class="calc"><div>
+<label class="f" for="area">Площадь квартиры: <span id="av"></span> м²</label>
+<input type="range" id="area" min="20" max="200" step="1" value="50"><div class="pk" id="pk" role="radiogroup" aria-label="Вид ремонта"></div></div>
+<div class="res" aria-live="polite"><span id="pkdesc"></span><strong id="sum"></strong><small id="calcnote"></small></div></div></div></section></div><div class="page" id="pg-portfolio" hidden><div class="pagehead"><div class="wrap"><div class="crumbs"><a href="index.html">Главная</a> / Портфолио</div><h1>Наши работы</h1><p>Несколько квартир, которые мы сдали недавно.</p></div></div><section><div class="wrap"><div class="works" data-works></div></div></section><div class="cta"><div class="wrap"><h2 style="margin:0">Готовы обсудить ваш ремонт?</h2><a class="btn" href="kontakty.html">Вызвать замерщика</a></div></div></div><div class="page" id="pg-o-kompanii" hidden><div class="pagehead"><div class="wrap"><div class="crumbs"><a href="index.html">Главная</a> / О нас</div><h1>О нас</h1><p>Бригада, которая отвечает за результат.</p></div></div><section><div class="wrap split"><div data-about></div><div class="facts" data-facts></div></div></section><section style="background:var(--ink);color:#fff"><div class="wrap"><h2>Почему с нами спокойно</h2><div class="why">
+<div><h3>Цена в договоре не растёт</h3><p>Если мы ошиблись в смете, разницу платим мы.</p></div>
+<div><h3>Гарантия 3 года</h3><p>Устраняем недочёты бесплатно. Срок прописан в договоре.</p></div>
+<div><h3>Работает одна бригада</h3><p>Не передаём объект подрядчикам, за результат отвечает прораб.</p></div>
+<div><h3>Уборка и вывоз мусора</h3><p>Сдаём квартиру чистой, а не «после ремонта».</p></div></div></div></section><div class="cta"><div class="wrap"><h2 style="margin:0">Готовы обсудить ваш ремонт?</h2><a class="btn" href="kontakty.html">Вызвать замерщика</a></div></div></div><div class="page" id="pg-voprosy" hidden><div class="pagehead"><div class="wrap"><div class="crumbs"><a href="index.html">Главная</a> / Вопросы</div><h1>Вопросы и ответы</h1><p>Коротко о том, что чаще всего спрашивают перед ремонтом.</p></div></div><section><div class="wrap"><div class="faq" data-faq></div></div></section><div class="cta"><div class="wrap"><h2 style="margin:0">Готовы обсудить ваш ремонт?</h2><a class="btn" href="kontakty.html">Вызвать замерщика</a></div></div></div><div class="page" id="pg-kontakty" hidden><div class="pagehead"><div class="wrap"><div class="crumbs"><a href="index.html">Главная</a> / Контакты</div><h1>Контакты</h1><p>Оставьте заявку или позвоните. Ответим в течение часа.</p></div></div><section class="contact"><div class="wrap"><div><h2>Позвоните или оставьте заявку</h2><ul>
+<li><a class="big" id="tel2" href="#"></a></li>
+<li><a id="wa" href="#" target="_blank" rel="noopener">Написать в WhatsApp</a></li>
+<li><a id="tg" href="#" target="_blank" rel="noopener">Написать в Telegram</a></li>
+<li id="hours"></li><li><a id="mail" href="#"></a></li><li id="addr"></li></ul></div>
+<form id="form"><label for="n">Как к вам обращаться</label><input type="text" id="n" name="name" required autocomplete="name">
+<label for="p">Телефон</label><input type="tel" id="p" name="phone" required autocomplete="tel">
+<label for="c">Что нужно сделать (необязательно)</label><textarea id="c" name="note" rows="3"></textarea>
+<button class="btn p" type="submit">Отправить заявку</button><p id="msg" role="status"></p></form></div></section></div><div class="page" id="pg-proekt-1" hidden><div data-project="0"></div><div class="cta"><div class="wrap"><h2 style="margin:0">Готовы обсудить ваш ремонт?</h2><a class="btn" href="kontakty.html">Вызвать замерщика</a></div></div></div><div class="page" id="pg-proekt-2" hidden><div data-project="1"></div><div class="cta"><div class="wrap"><h2 style="margin:0">Готовы обсудить ваш ремонт?</h2><a class="btn" href="kontakty.html">Вызвать замерщика</a></div></div></div><div class="page" id="pg-proekt-3" hidden><div data-project="2"></div><div class="cta"><div class="wrap"><h2 style="margin:0">Готовы обсудить ваш ремонт?</h2><a class="btn" href="kontakty.html">Вызвать замерщика</a></div></div></div></main><footer id="ftr"></footer><script>window.DEMO=true;</script><script>/* ============ НАСТРОЙКИ КЛИЕНТА: меняйте только этот файл ============ */
 const CONFIG = {
   brand: "Мастер-Ремонт",
   city: "Москва",
@@ -199,6 +154,12 @@ const CONFIG = {
   currency: "₽",
   formEndpoint: "",                // адрес Formspree. Пусто = заявка уйдёт в WhatsApp
   accent: "#F5C400",               // фирменный цвет
+  photos: {                        // фото по ссылкам. Файл из images/ с тем же именем главнее ссылки
+    "hero.jpg":   "https://images.unsplash.com/photo-1616137356540-b13b2a04a507?auto=format&fit=crop&w=1400&q=75",
+    "work-1.jpg": "https://images.pexels.com/photos/7060811/pexels-photo-7060811.jpeg?auto=compress&cs=tinysrgb&w=1400",
+    "work-2.jpg": "https://images.unsplash.com/photo-1683181181112-6ba857b1d2a9?auto=format&fit=crop&w=1400&q=75",
+    "work-3.jpg": "https://images.unsplash.com/photo-1682888813734-b1b0a4f79385?auto=format&fit=crop&w=1400&q=75"
+  },
   services: [                      // цену пишите целиком вместе с валютой
     {name: "Демонтаж и подготовка", desc: "Снос старых покрытий, вывоз мусора, обработка стен.", price: "от 600 ₽/м²"},
     {name: "Выравнивание стен и потолков", desc: "Штукатурка, шпатлёвка, под покраску или обои.", price: "от 1 100 ₽/м²"},
@@ -213,49 +174,87 @@ const CONFIG = {
     design:   {name: "Дизайнерский",  price: 14500, desc: "Ремонт по дизайн-проекту с индивидуальными решениями."}
   },
   calcNote: "Ориентировочная цена работ. Материалы считаются отдельно в смете.",
+  about: [
+    "Мы делаем ремонт квартир в новостройках и вторичном жилье. Работаем своей бригадой, без субподрядчиков, поэтому отвечаем за каждый этап.",
+    "Перед стартом составляем подробную смету и фиксируем цену в договоре. Раз в неделю присылаем фотоотчёт, а в конце сдаём квартиру по акту с гарантией."
+  ],
+  facts: [["Опыт", "9 лет"], ["Сдано объектов", "320+"], ["Гарантия", "3 года"], ["Бригад в штате", "4"]],
   works: [                         // картинки лежат в папке images/
-    {title: "Двухкомнатная квартира, 54 м²", meta: "Капитальный ремонт, 8 недель", img: "work-1.jpg"},
-    {title: "Студия, 28 м²", meta: "Косметический ремонт, 3 недели", img: "work-2.jpg"},
-    {title: "Трёхкомнатная квартира, 78 м²", meta: "Дизайнерский ремонт, 12 недель", img: "work-3.jpg"}
+    {title: "Двухкомнатная квартира, 54 м²", type: "Капитальный ремонт", area: "54 м²", term: "8 недель", budget: "от 520 000 ₽", img: "work-1.jpg",
+     text: "Панельный дом, старая планировка. Заменили электрику и сантехнику, выровняли стены, уложили ламинат и плитку, поставили новые двери.",
+     stages: ["Демонтаж и вывоз мусора", "Электрика, сантехника, стяжка", "Выравнивание стен, плитка", "Покраска, полы, двери", "Уборка и сдача по акту"]},
+    {title: "Студия, 28 м²", type: "Косметический ремонт", area: "28 м²", term: "3 недели", budget: "от 190 000 ₽", img: "work-2.jpg",
+     text: "Студия под сдачу в аренду. Обновили отделку, собрали новую кухонную зону и привели в порядок санузел за три недели.",
+     stages: ["Подготовка и демонтаж", "Покраска и обои", "Кухня и санузел", "Уборка и сдача"]},
+    {title: "Трёхкомнатная квартира, 78 м²", type: "Дизайнерский ремонт", area: "78 м²", term: "12 недель", budget: "от 1 150 000 ₽", img: "work-3.jpg",
+     text: "Ремонт по дизайн-проекту: нестандартные потолки, встроенные шкафы, тёплые полы и скрытая подсветка.",
+     stages: ["Обмеры и дизайн-проект", "Черновые работы и инженерия", "Потолки, стены, тёплые полы", "Столярка и встроенная мебель", "Чистовая отделка и сдача"]}
+  ],
+  faq: [
+    ["Сколько стоит выезд замерщика?", "Выезд и замер бесплатны. Смету вы получаете в течение двух рабочих дней."],
+    ["Меняется ли цена во время ремонта?", "Нет. Цена работ фиксируется в договоре. Если мы ошиблись в смете, разницу оплачиваем мы."],
+    ["Кто покупает материалы?", "Можем закупить сами по чекам и без наценки или работать с вашими материалами. Решаете вы."],
+    ["Какая гарантия?", "Три года на все виды работ. Срок и условия прописаны в договоре."],
+    ["Можно ли жить в квартире во время ремонта?", "Лучше нет: пыль, шум и перекрытая вода. Если иначе никак, делаем ремонт по комнатам."],
+    ["Как проходит оплата?", "Поэтапно: небольшая предоплата, затем оплата по факту завершения этапов. Каждый этап подтверждается актом."]
   ]
 };
-/* ===================== дальше ничего менять не нужно ===================== */
-
-const C = CONFIG, $ = s => document.querySelector(s);
+</script><script>const C = CONFIG, $ = s => document.querySelector(s), $$ = s => document.querySelectorAll(s);
+const DEMO = !!window.DEMO;
+const T = (s, v) => { const e = $(s); if (e) e.textContent = v; };
+const L = (s, h, t) => { const e = $(s); if (e) { e.href = h; if (t) e.textContent = t; } };
 const fmt = n => (Math.round(n / 1000) * 1000).toLocaleString("ru-RU");
+const cur = () => DEMO ? (location.hash.slice(1) || "index") : (location.pathname.split("/").pop().replace(".html", "") || "index");
+const NAV = [["index","Главная"],["uslugi","Услуги и цены"],["kalkulyator","Калькулятор"],["portfolio","Портфолио"],["o-kompanii","О нас"],["voprosy","Вопросы"],["kontakty","Контакты"]];
 
-document.title = `${C.brand} — ремонт квартир, ${C.city}`;
 document.documentElement.style.setProperty("--tape", C.accent);
-$("#brand").textContent = C.brand;
-$("#headline").textContent = C.headline;
-$("#lead").textContent = C.lead;
-["#tel1", "#tel2"].forEach(s => { $(s).textContent = C.phone; $(s).href = "tel:" + C.phoneRaw; });
-$("#wa").href = "https://wa.me/" + C.whatsapp;
-$("#tg").href = "https://t.me/" + C.telegram;
-$("#mail").textContent = C.email; $("#mail").href = "mailto:" + C.email;
-$("#hours").textContent = C.hours;
-C.address ? $("#addr").textContent = C.address : $("#addr").remove();
-$("#calcnote").textContent = C.calcNote;
-$("#foot").textContent = `© ${new Date().getFullYear()} ${C.brand}, ${C.city}`;
+if (DEMO) document.title = `${C.brand} — ремонт квартир, ${C.city}`;
+if (!DEMO) document.title = cur() === "index" ? `${C.brand} — ремонт квартир, ${C.city}` : `${document.title} — ${C.brand}`;
 
-$("#services-list").innerHTML = C.services.map(s =>
-  `<li><div><h3>${s.name}</h3><p>${s.desc}</p></div><b>${s.price}</b></li>`).join("");
-$("#works-list").innerHTML = C.works.map(w =>
-  `<figure style="margin:0"><div class="img" data-img="${w.img}" role="img" aria-label="${w.title}"></div><p><strong>${w.title}</strong><br>${w.meta}</p></figure>`).join("");
+/* шапка и подвал */
+$("#hdr").innerHTML = `<div class="wrap"><a class="brand" href="index.html">${C.brand}</a><nav class="nav" id="nav" aria-label="Разделы сайта">${NAV.map(([s, t]) => `<a href="${s}.html">${t}</a>`).join("")}</nav><a class="tel" href="tel:${C.phoneRaw}">${C.phone}</a><button class="burger" id="bg" aria-expanded="false" aria-controls="nav">Меню</button></div>`;
+$("#ftr").innerHTML = `<div class="wrap">© ${new Date().getFullYear()} ${C.brand}, ${C.city} · <a href="tel:${C.phoneRaw}">${C.phone}</a> · ${C.hours}</div>`;
+$("#bg").onclick = () => { const o = $("#nav").classList.toggle("open"); $("#bg").setAttribute("aria-expanded", o); };
+
+/* общие блоки */
+T("#headline", C.headline); T("#lead", C.lead);
+$$("[data-services]").forEach(ul => ul.innerHTML = C.services.slice(0, +ul.dataset.services || 99).map(s =>
+  `<li><div><h3>${s.name}</h3><p>${s.desc}</p></div><b>${s.price}</b></li>`).join(""));
+$$("[data-works]").forEach(el => el.innerHTML = C.works.map((w, i) =>
+  `<a href="proekt-${i + 1}.html"><div class="img" data-img="${w.img}" role="img" aria-label="${w.title}"></div><p><strong>${w.title}</strong><br>${w.type}, ${w.term}</p></a>`).join(""));
+$$("[data-about]").forEach(el => el.innerHTML = C.about.map(p => `<p>${p}</p>`).join(""));
+$$("[data-facts]").forEach(el => el.innerHTML = C.facts.map(([k, v]) => `<div><span>${k}</span><b>${v}</b></div>`).join(""));
+$$("[data-faq]").forEach(el => el.innerHTML = C.faq.map(([q, a], i) => `<details ${i ? "" : "open"}><summary>${q}</summary><p>${a}</p></details>`).join(""));
+$$("[data-project]").forEach(el => {
+  const w = C.works[+el.dataset.project];
+  if (!DEMO) document.title = `${w.title} — ${C.brand}`;
+  el.innerHTML = `<div class="pagehead"><div class="wrap"><div class="crumbs"><a href="index.html">Главная</a> / <a href="portfolio.html">Портфолио</a> / ${w.title}</div><h1>${w.title}</h1><p>${w.type}, ${w.term}</p></div></div>
+  <section><div class="wrap split"><div><div class="img proj-img" data-img="${w.img}" role="img" aria-label="${w.title}"></div><p>${w.text}</p><h2 style="margin:32px 0 16px">Что сделали</h2><ol class="done">${w.stages.map(s => `<li>${s}</li>`).join("")}</ol></div>
+  <div class="facts"><div><span>Площадь</span><b>${w.area}</b></div><div><span>Срок</span><b>${w.term}</b></div><div><span>Вид ремонта</span><b>${w.type}</b></div><div><span>Стоимость</span><b>${w.budget}</b></div></div></div></section>`;
+});
+
+/* контакты */
+L("#tel2", "tel:" + C.phoneRaw, C.phone);
+L("#wa", "https://wa.me/" + C.whatsapp); L("#tg", "https://t.me/" + C.telegram);
+L("#mail", "mailto:" + C.email, C.email);
+T("#hours", C.hours);
+C.address ? T("#addr", C.address) : $("#addr") && $("#addr").remove();
 
 /* калькулятор */
-const keys = Object.keys(C.packages); let pk = keys[0];
-$("#pk").innerHTML = keys.map((k, i) =>
-  `<label><input type="radio" name="pk" value="${k}" ${i ? "" : "checked"}><span><b>${C.packages[k].name}</b><span>${C.packages[k].price.toLocaleString("ru-RU")} ${C.currency}/м²</span></span></label>`).join("");
-function calc() {
-  const a = +$("#area").value, p = C.packages[pk];
-  $("#av").textContent = a;
-  $("#pkdesc").textContent = p.desc;
-  $("#sum").textContent = `${fmt(a * p.price)} – ${fmt(a * p.price * 1.2)} ${C.currency}`;
+if ($("#area")) {
+  const keys = Object.keys(C.packages); let pk = keys[0];
+  T("#calcnote", C.calcNote);
+  $("#pk").innerHTML = keys.map((k, i) =>
+    `<label><input type="radio" name="pk" value="${k}" ${i ? "" : "checked"}><span><b>${C.packages[k].name}</b><span>${C.packages[k].price.toLocaleString("ru-RU")} ${C.currency}/м²</span></span></label>`).join("");
+  const calc = () => {
+    const a = +$("#area").value, p = C.packages[pk];
+    T("#av", a); T("#pkdesc", p.desc);
+    T("#sum", `${fmt(a * p.price)} – ${fmt(a * p.price * 1.2)} ${C.currency}`);
+  };
+  $("#area").addEventListener("input", calc);
+  $("#pk").addEventListener("change", e => { pk = e.target.value; calc(); });
+  calc();
 }
-$("#area").addEventListener("input", calc);
-$("#pk").addEventListener("change", e => { pk = e.target.value; calc(); });
-calc();
 
 /* встроенные иллюстрации: показываются, пока в images/ нет своего файла */
 const art = (k, wall, floor, m) => {
@@ -275,28 +274,45 @@ const ART = {
   "work-3.jpg": art("kitchen", "#EDEFEF", "#3A3F44", "#1F4252")
 };
 
+
 /* картинки: берём файл из images/, а если его нет, встроенную иллюстрацию */
-document.querySelectorAll("[data-img]").forEach(el => {
-  const i = new Image(), src = "images/" + el.dataset.img;
-  i.onload = () => el.style.backgroundImage = `url(${src})`;
-  i.onerror = () => ART[el.dataset.img] ? (el.style.backgroundImage = ART[el.dataset.img], el.title = "Замените файлом " + src) : el.classList.add("ph");
-  i.src = src;
+$$("[data-img]").forEach(el => {
+  const n = el.dataset.img, srcs = ["images/" + n, (C.photos || {})[n]].filter(Boolean);
+  const next = () => {
+    const s = srcs.shift();
+    if (!s) return ART[n] ? (el.style.backgroundImage = ART[n]) : el.classList.add("ph");
+    const i = new Image();
+    i.onload = () => el.style.backgroundImage = `url("${s}")`;
+    i.onerror = next;
+    i.src = s;
+  };
+  next();
 });
 
-/* форма */
-$("#form").addEventListener("submit", async e => {
+/* форма заявки */
+const form = $("#form");
+if (form) form.addEventListener("submit", async e => {
   e.preventDefault();
-  const d = Object.fromEntries(new FormData(e.target)), msg = t => $("#msg").textContent = t;
+  const d = Object.fromEntries(new FormData(form)), msg = t => T("#msg", t);
   if (C.formEndpoint) {
     try {
       const r = await fetch(C.formEndpoint, {method: "POST", headers: {"Accept": "application/json", "Content-Type": "application/json"}, body: JSON.stringify(d)});
-      r.ok ? (msg("Заявка отправлена. Перезвоним в течение часа."), e.target.reset()) : msg("Не удалось отправить. Позвоните нам по телефону выше.");
+      r.ok ? (msg("Заявка отправлена. Перезвоним в течение часа."), form.reset()) : msg("Не удалось отправить. Позвоните нам по телефону выше.");
     } catch { msg("Не удалось отправить. Позвоните нам по телефону выше."); }
   } else {
     const t = `Здравствуйте! Меня зовут ${d.name}, телефон ${d.phone}. ${d.note || ""}`;
     window.open(`https://wa.me/${C.whatsapp}?text=${encodeURIComponent(t)}`, "_blank");
   }
 });
-</script>
-</body>
-</html>
+
+/* текущий раздел в меню; в демо-версии переходы идут по #якорям */
+const mark = () => {
+  let p = cur(); if (p.startsWith("proekt")) p = "portfolio";
+  $$("#nav a").forEach(a => a.getAttribute("href").replace(/^#|\.html$/g, "") === p ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
+};
+if (DEMO) {
+  $$("a[href]").forEach(a => { const m = a.getAttribute("href").match(/^([\w-]+)\.html$/); if (m) a.setAttribute("href", "#" + m[1]); });
+  const go = () => { const p = cur(); $$(".page").forEach(e => e.hidden = e.id !== "pg-" + p); $("#nav").classList.remove("open"); scrollTo(0, 0); mark(); };
+  addEventListener("hashchange", go); go();
+} else mark();
+</script></body></html>
