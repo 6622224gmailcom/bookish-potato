@@ -257,11 +257,29 @@ $("#area").addEventListener("input", calc);
 $("#pk").addEventListener("change", e => { pk = e.target.value; calc(); });
 calc();
 
-/* картинки: если файла нет, показываем заглушку с именем файла */
+/* встроенные иллюстрации: показываются, пока в images/ нет своего файла */
+const art = (k, wall, floor, m) => {
+  const base = `<rect width="400" height="300" fill="${wall}"/><rect y="214" width="400" height="86" fill="${floor}"/><rect y="210" width="400" height="6" fill="#fff" opacity=".6"/>`;
+  const parts = {
+    sofa: `<rect x="152" y="38" width="96" height="108" fill="#fff"/><rect x="158" y="44" width="84" height="96" fill="#BFE3F2"/><path d="M200 44v96M158 92h84" stroke="#fff" stroke-width="4"/><path d="M158 146h84l60 70H98z" fill="#fff" opacity=".15"/><ellipse cx="200" cy="258" rx="115" ry="16" fill="#000" opacity=".12"/><rect x="118" y="142" width="164" height="44" rx="10" fill="${m}"/><rect x="108" y="170" width="184" height="46" rx="10" fill="${m}"/><rect x="100" y="158" width="24" height="58" rx="9" fill="${m}" opacity=".85"/><rect x="276" y="158" width="24" height="58" rx="9" fill="${m}" opacity=".85"/><rect x="134" y="156" width="30" height="30" rx="6" fill="#F5C400"/><rect x="238" y="156" width="30" height="30" rx="6" fill="#fff" opacity=".7"/><path d="M314 218V108" stroke="#17262E" stroke-width="4"/><path d="M298 108h32l-8-30h-16z" fill="#F5C400"/><rect x="70" y="192" width="22" height="26" rx="3" fill="#17262E"/><circle cx="81" cy="178" r="14" fill="#3E8E5A"/><circle cx="72" cy="168" r="10" fill="#4FA56B"/>`,
+    bed: `<rect x="130" y="50" width="52" height="40" fill="#fff" stroke="#17262E" stroke-width="3"/><rect x="214" y="50" width="52" height="40" fill="${m}"/><ellipse cx="200" cy="258" rx="115" ry="16" fill="#000" opacity=".12"/><rect x="112" y="110" width="176" height="70" rx="8" fill="#17262E"/><rect x="104" y="166" width="192" height="52" rx="10" fill="#fff"/><rect x="104" y="184" width="192" height="34" rx="8" fill="${m}"/><rect x="124" y="148" width="64" height="26" rx="8" fill="#fff" stroke="#0002"/><rect x="212" y="148" width="64" height="26" rx="8" fill="#fff" stroke="#0002"/><rect x="302" y="188" width="30" height="30" fill="#17262E"/><path d="M308 188h18l-5-24h-8z" fill="#F5C400"/>`,
+    kitchen: `<rect x="50" y="48" width="300" height="62" fill="${m}"/><path d="M125 48v62M200 48v62M275 48v62" stroke="#0004" stroke-width="2"/><rect x="50" y="110" width="300" height="42" fill="#fff" opacity=".45"/><rect x="50" y="160" width="300" height="56" fill="${m}"/><path d="M125 160v56M200 160v56M275 160v56" stroke="#0004" stroke-width="2"/><rect x="44" y="152" width="312" height="10" fill="#fff"/><path d="M110 176v14M135 176v14M185 176v14M210 176v14M260 176v14M285 176v14" stroke="#F5C400" stroke-width="4"/><path d="M110 100h10M185 100h10M260 100h10" stroke="#F5C400" stroke-width="4"/>`
+  };
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice">${base}${parts[k]}</svg>`;
+  return `url("data:image/svg+xml,${encodeURIComponent(svg)}")`;
+};
+const ART = {
+  "hero.jpg":   art("sofa", "#2B6A72", "#D9B88F", "#EDE7DC"),
+  "work-1.jpg": art("sofa", "#D8E3E0", "#B98B5E", "#17262E"),
+  "work-2.jpg": art("bed", "#F2D9C9", "#CFC8BE", "#E4572E"),
+  "work-3.jpg": art("kitchen", "#EDEFEF", "#3A3F44", "#1F4252")
+};
+
+/* картинки: берём файл из images/, а если его нет, встроенную иллюстрацию */
 document.querySelectorAll("[data-img]").forEach(el => {
   const i = new Image(), src = "images/" + el.dataset.img;
   i.onload = () => el.style.backgroundImage = `url(${src})`;
-  i.onerror = () => el.classList.add("ph");
+  i.onerror = () => ART[el.dataset.img] ? (el.style.backgroundImage = ART[el.dataset.img], el.title = "Замените файлом " + src) : el.classList.add("ph");
   i.src = src;
 });
 
