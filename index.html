@@ -134,6 +134,7 @@ footer a{color:#fff}
 <li><a class="big" id="tel2" href="#"></a></li>
 <li><a id="wa" href="#" target="_blank" rel="noopener">Написать в WhatsApp</a></li>
 <li><a id="tg" href="#" target="_blank" rel="noopener">Написать в Telegram</a></li>
+<li><a id="vb" href="#">Написать в Viber</a></li>
 <li id="hours"></li><li><a id="mail" href="#"></a></li><li id="addr"></li></ul></div>
 <form id="form"><label for="n">Как к вам обращаться</label><input type="text" id="n" name="name" required autocomplete="name">
 <label for="p">Телефон</label><input type="tel" id="p" name="phone" required autocomplete="tel">
@@ -141,17 +142,18 @@ footer a{color:#fff}
 <button class="btn p" type="submit">Отправить заявку</button><p id="msg" role="status"></p></form></div></section></div><div class="page" id="pg-proekt-1" hidden><div data-project="0"></div><div class="cta"><div class="wrap"><h2 style="margin:0">Готовы обсудить ваш ремонт?</h2><a class="btn" href="kontakty.html">Вызвать замерщика</a></div></div></div><div class="page" id="pg-proekt-2" hidden><div data-project="1"></div><div class="cta"><div class="wrap"><h2 style="margin:0">Готовы обсудить ваш ремонт?</h2><a class="btn" href="kontakty.html">Вызвать замерщика</a></div></div></div><div class="page" id="pg-proekt-3" hidden><div data-project="2"></div><div class="cta"><div class="wrap"><h2 style="margin:0">Готовы обсудить ваш ремонт?</h2><a class="btn" href="kontakty.html">Вызвать замерщика</a></div></div></div></main><footer id="ftr"></footer><script>window.DEMO=true;</script><script>/* ============ НАСТРОЙКИ КЛИЕНТА: меняйте только этот файл ============ */
 const CONFIG = {
   brand: "Мастер-Ремонт",
-  city: "Москва",
+  city: "Минск",
   headline: "Ремонт квартир под ключ по фиксированной смете",
   lead: "Сами закупим материалы, расставим этапы и сдадим квартиру по акту. Цена в договоре не меняется.",
-  phone: "+7 (900) 000-00-00",     // как показывать на сайте
-  phoneRaw: "+79000000000",        // для ссылки tel:
-  whatsapp: "79000000000",         // только цифры, без +
-  telegram: "username",            // без @
-  email: "info@example.com",
+  phone: "+375 (44) 737-80-00",    // как показывать на сайте
+  phoneRaw: "+375447378000",       // для ссылки tel:
+  whatsapp: "375447378000",        // только цифры, без +
+  telegram: "+375447378000",        // ник без @ или +номер телефона
+  viber: "375447378000",           // только цифры, без +
+  email: "g7378000@gmail.com",
   address: "",                     // пусто = строка не показывается
   hours: "Ежедневно с 9:00 до 20:00",
-  currency: "₽",
+  currency: "руб.",
   formEndpoint: "",                // адрес Formspree. Пусто = заявка уйдёт в WhatsApp
   accent: "#F5C400",               // фирменный цвет
   photos: {                        // фото по ссылкам. Файл из images/ с тем же именем главнее ссылки
@@ -161,17 +163,17 @@ const CONFIG = {
     "work-3.jpg": "https://images.unsplash.com/photo-1682888813734-b1b0a4f79385?auto=format&fit=crop&w=1400&q=75"
   },
   services: [                      // цену пишите целиком вместе с валютой
-    {name: "Демонтаж и подготовка", desc: "Снос старых покрытий, вывоз мусора, обработка стен.", price: "от 600 ₽/м²"},
-    {name: "Выравнивание стен и потолков", desc: "Штукатурка, шпатлёвка, под покраску или обои.", price: "от 1 100 ₽/м²"},
-    {name: "Электрика и сантехника", desc: "Разводка, розетки, выключатели, точки воды.", price: "от 1 500 ₽/точка"},
-    {name: "Плитка и напольные покрытия", desc: "Плитка, ламинат, паркетная доска.", price: "от 900 ₽/м²"},
-    {name: "Покраска и обои", desc: "Чистовая отделка стен и потолков.", price: "от 450 ₽/м²"},
-    {name: "Двери и окна", desc: "Установка, регулировка, откосы.", price: "от 3 500 ₽/шт"}
+    {name: "Демонтаж и подготовка", desc: "Снос старых покрытий, вывоз мусора, обработка стен.", price: "от 12 руб./м²"},
+    {name: "Выравнивание стен и потолков", desc: "Штукатурка, шпатлёвка, под покраску или обои.", price: "от 30 руб./м²"},
+    {name: "Электрика и сантехника", desc: "Разводка, розетки, выключатели, точки воды.", price: "от 25 руб./точка"},
+    {name: "Плитка и напольные покрытия", desc: "Плитка, ламинат, паркетная доска.", price: "от 25 руб./м²"},
+    {name: "Покраска и обои", desc: "Чистовая отделка стен и потолков.", price: "от 12 руб./м²"},
+    {name: "Двери и окна", desc: "Установка, регулировка, откосы.", price: "от 100 руб./шт"}
   ],
   packages: {                      // цена за 1 м² для калькулятора
-    cosmetic: {name: "Косметический", price: 5500, desc: "Обновим отделку без замены коммуникаций."},
-    capital:  {name: "Капитальный",   price: 9500, desc: "Заменим коммуникации, выровняем стены, переделаем полы."},
-    design:   {name: "Дизайнерский",  price: 14500, desc: "Ремонт по дизайн-проекту с индивидуальными решениями."}
+    cosmetic: {name: "Косметический", price: 180, desc: "Обновим отделку без замены коммуникаций."},
+    capital:  {name: "Капитальный",   price: 380, desc: "Заменим коммуникации, выровняем стены, переделаем полы."},
+    design:   {name: "Дизайнерский",  price: 600, desc: "Ремонт по дизайн-проекту с индивидуальными решениями."}
   },
   calcNote: "Ориентировочная цена работ. Материалы считаются отдельно в смете.",
   about: [
@@ -180,13 +182,13 @@ const CONFIG = {
   ],
   facts: [["Опыт", "9 лет"], ["Сдано объектов", "320+"], ["Гарантия", "3 года"], ["Бригад в штате", "4"]],
   works: [                         // картинки лежат в папке images/
-    {title: "Двухкомнатная квартира, 54 м²", type: "Капитальный ремонт", area: "54 м²", term: "8 недель", budget: "от 520 000 ₽", img: "work-1.jpg",
+    {title: "Двухкомнатная квартира, 54 м²", type: "Капитальный ремонт", area: "54 м²", term: "8 недель", budget: "от 20 000 руб.", img: "work-1.jpg",
      text: "Панельный дом, старая планировка. Заменили электрику и сантехнику, выровняли стены, уложили ламинат и плитку, поставили новые двери.",
      stages: ["Демонтаж и вывоз мусора", "Электрика, сантехника, стяжка", "Выравнивание стен, плитка", "Покраска, полы, двери", "Уборка и сдача по акту"]},
-    {title: "Студия, 28 м²", type: "Косметический ремонт", area: "28 м²", term: "3 недели", budget: "от 190 000 ₽", img: "work-2.jpg",
+    {title: "Студия, 28 м²", type: "Косметический ремонт", area: "28 м²", term: "3 недели", budget: "от 5 000 руб.", img: "work-2.jpg",
      text: "Студия под сдачу в аренду. Обновили отделку, собрали новую кухонную зону и привели в порядок санузел за три недели.",
      stages: ["Подготовка и демонтаж", "Покраска и обои", "Кухня и санузел", "Уборка и сдача"]},
-    {title: "Трёхкомнатная квартира, 78 м²", type: "Дизайнерский ремонт", area: "78 м²", term: "12 недель", budget: "от 1 150 000 ₽", img: "work-3.jpg",
+    {title: "Трёхкомнатная квартира, 78 м²", type: "Дизайнерский ремонт", area: "78 м²", term: "12 недель", budget: "от 45 000 руб.", img: "work-3.jpg",
      text: "Ремонт по дизайн-проекту: нестандартные потолки, встроенные шкафы, тёплые полы и скрытая подсветка.",
      stages: ["Обмеры и дизайн-проект", "Черновые работы и инженерия", "Потолки, стены, тёплые полы", "Столярка и встроенная мебель", "Чистовая отделка и сдача"]}
   ],
@@ -203,7 +205,7 @@ const CONFIG = {
 const DEMO = !!window.DEMO;
 const T = (s, v) => { const e = $(s); if (e) e.textContent = v; };
 const L = (s, h, t) => { const e = $(s); if (e) { e.href = h; if (t) e.textContent = t; } };
-const fmt = n => (Math.round(n / 1000) * 1000).toLocaleString("ru-RU");
+const fmt = n => (Math.round(n / 100) * 100).toLocaleString("ru-RU");
 const cur = () => DEMO ? (location.hash.slice(1) || "index") : (location.pathname.split("/").pop().replace(".html", "") || "index");
 const NAV = [["index","Главная"],["uslugi","Услуги и цены"],["kalkulyator","Калькулятор"],["portfolio","Портфолио"],["o-kompanii","О нас"],["voprosy","Вопросы"],["kontakty","Контакты"]];
 
@@ -213,7 +215,7 @@ if (!DEMO) document.title = cur() === "index" ? `${C.brand} — ремонт к�
 
 /* шапка и подвал */
 $("#hdr").innerHTML = `<div class="wrap"><a class="brand" href="index.html">${C.brand}</a><nav class="nav" id="nav" aria-label="Разделы сайта">${NAV.map(([s, t]) => `<a href="${s}.html">${t}</a>`).join("")}</nav><a class="tel" href="tel:${C.phoneRaw}">${C.phone}</a><button class="burger" id="bg" aria-expanded="false" aria-controls="nav">Меню</button></div>`;
-$("#ftr").innerHTML = `<div class="wrap">© ${new Date().getFullYear()} ${C.brand}, ${C.city} · <a href="tel:${C.phoneRaw}">${C.phone}</a> · ${C.hours}</div>`;
+$("#ftr").innerHTML = `<div class="wrap">© ${new Date().getFullYear()} ${C.brand}, ${C.city} · <a href="tel:${C.phoneRaw}">${C.phone}</a> · ${C.hours}<br><a href="https://t.me/${C.telegram}" target="_blank" rel="noopener">Telegram</a> · <a href="https://wa.me/${C.whatsapp}" target="_blank" rel="noopener">WhatsApp</a> · <a href="viber://chat?number=%2B${C.viber}">Viber</a> · <a href="mailto:${C.email}">${C.email}</a></div>`;
 $("#bg").onclick = () => { const o = $("#nav").classList.toggle("open"); $("#bg").setAttribute("aria-expanded", o); };
 
 /* общие блоки */
@@ -235,7 +237,7 @@ $$("[data-project]").forEach(el => {
 
 /* контакты */
 L("#tel2", "tel:" + C.phoneRaw, C.phone);
-L("#wa", "https://wa.me/" + C.whatsapp); L("#tg", "https://t.me/" + C.telegram);
+L("#wa", "https://wa.me/" + C.whatsapp); L("#tg", "https://t.me/" + C.telegram); L("#vb", "viber://chat?number=%2B" + C.viber);
 L("#mail", "mailto:" + C.email, C.email);
 T("#hours", C.hours);
 C.address ? T("#addr", C.address) : $("#addr") && $("#addr").remove();
